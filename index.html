@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>1 Year With You & Happy Christmas • Amrita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;overflow-x:hidden;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.story-section{display:none;position:relative;min-height:100vh;overflow-x:hidden}
+.story-section.active{display:block}
+
+/* ANNIVERSARY DESIGN */
+#anniversary-root{
+  --bg-top:#1a0714;--bg-mid:#380e28;--bg-bot:#13050e;--rose:#f28ba8;--gold:#f6c9a6;
+  --cream:#fff5f8;--muted:#f2cad8;--glass:rgba(31,8,23,.84);--border:rgba(246,201,166,.36);
+  color:var(--cream);
+  padding-bottom:104px;
+  background:radial-gradient(circle at 50% 18%,rgba(242,139,168,.24),transparent 46%),
+  radial-gradient(circle at 15% 88%,rgba(246,201,166,.14),transparent 45%),
+  radial-gradient(circle at 85% 88%,rgba(185,58,112,.2),transparent 45%),
+  linear-gradient(180deg,var(--bg-top) 0%,var(--bg-mid) 52%,var(--bg-bot) 100%);
+}
+#anniversary-root .ambient{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+#anniversary-root .spark{position:absolute;border-radius:999px;background:#ffe5b4;box-shadow:0 0 10px #ffd28a;animation:annTwinkle ease-in-out infinite}
+@keyframes annTwinkle{0%,100%{opacity:.2;transform:scale(.75)}50%{opacity:.95;transform:scale(1.25)}}
+#anniversary-root .fall-heart{position:fixed;top:-48px;opacity:.92;pointer-events:none;z-index:3;text-shadow:0 0 14px rgba(255,130,180,.7);animation:annHeartFall linear infinite;will-change:transform}
+@keyframes annHeartFall{0%{transform:translate3d(0,-10vh,0) rotate(-8deg)}50%{transform:translate3d(18px,52vh,0) rotate(10deg)}100%{transform:translate3d(-14px,112vh,0) rotate(-8deg)}}
+#anniversary-root .garland{position:fixed;left:0;right:0;pointer-events:none;z-index:1;display:flex;justify-content:space-between}
+#anniversary-root .garland.top{top:-6px}
+#anniversary-root .garland.bottom{bottom:-6px;transform:scaleY(-1)}
+#anniversary-root .garland svg{width:min(54vw,360px);height:auto;filter:drop-shadow(0 12px 24px rgba(0,0,0,.55))}
+#anniversary-root .ann-shell{position:relative;z-index:10;min-height:100vh;max-width:640px;margin:0 auto;padding:40px 16px 56px;display:flex;flex-direction:column;justify-content:center}
+#anniversary-root .hero{text-align:center;margin-bottom:16px}
+#anniversary-root .script-title{font-family:"Great Vibes",cursive;font-size:clamp(2.7rem,8.2vw,3.7rem);font-weight:400;line-height:1.05;background:linear-gradient(180deg,#fff5ec,var(--gold) 58%,#f39ab3);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 6px 22px rgba(242,139,168,.35))}
+#anniversary-root .subtitle{margin-top:4px;font-size:.92rem;color:var(--muted)}
+#anniversary-root .progress-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:.84rem;color:var(--muted)}
+#anniversary-root .steps{display:flex;gap:6px}
+#anniversary-root .step-dot{width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.24)}
+#anniversary-root .step-dot.active{width:24px;background:linear-gradient(90deg,var(--rose),var(--gold))}
+#anniversary-root .page{display:none;animation:annPageFade .35s ease}
+#anniversary-root .page.active{display:block}
+@keyframes annPageFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+#anniversary-root .card{background:var(--glass);border:1px solid var(--border);border-radius:26px;padding:24px 18px;backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+#anniversary-root .pill{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(242,139,168,.18);border:1px solid rgba(246,201,166,.3);color:var(--gold);font-size:.78rem;margin-bottom:8px}
+#anniversary-root .card h2{font-family:"Cormorant Garamond",serif;font-size:1.95rem;line-height:1.15;margin-bottom:14px}
+#anniversary-root .photo-grid-8{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 10px;padding-bottom:6px}
+@media(min-width:520px){#anniversary-root .photo-grid-8{grid-template-columns:repeat(4,1fr)}}
+#anniversary-root .photo-item{display:flex;flex-direction:column;align-items:center}
+#anniversary-root .photo-box{width:100%;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:rgba(0,0,0,.35);box-shadow:0 10px 22px rgba(0,0,0,.35)}
+#anniversary-root .photo-box img{width:100%;height:138px;object-fit:cover;display:block}
+#anniversary-root .hang-card{position:relative;width:90%;margin-top:14px;padding:7px 8px;border-radius:12px;background:rgba(255,232,240,.12);border:1px solid rgba(246,201,166,.42);color:var(--cream);font-size:.77rem;text-align:center;transform-origin:top center;animation:annSwing 3.8s ease-in-out infinite}
+#anniversary-root .hang-card:before{content:"";position:absolute;top:-15px;left:50%;width:1.5px;height:15px;background:linear-gradient(180deg,var(--gold),rgba(246,201,166,.35));transform:translateX(-50%)}
+#anniversary-root .hang-card:after{content:"•";position:absolute;top:-19px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:.75rem;line-height:1}
+#anniversary-root .photo-item:nth-child(even) .hang-card{animation-delay:-1.6s}
+@keyframes annSwing{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+#anniversary-root .song-list{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:540px){#anniversary-root .song-list{grid-template-columns:1fr 1fr}}
+#anniversary-root .song-card{display:flex;gap:10px;align-items:center;padding:10px;border-radius:18px;background:rgba(15,4,11,.58);border:1px solid var(--border)}
+#anniversary-root .song-thumb{width:62px;height:62px;border-radius:12px;object-fit:cover;flex-shrink:0;border:1px solid rgba(246,201,166,.35)}
+#anniversary-root .song-meta{flex:1;min-width:0}
+#anniversary-root .song-name{font-weight:600;font-size:.92rem;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#anniversary-root .song-artist{font-size:.78rem;color:var(--muted);margin-bottom:5px}
+#anniversary-root .song-card audio{width:100%;height:28px;accent-color:var(--rose)}
+#anniversary-root .letter-text p{line-height:1.86;color:var(--cream);font-size:.98rem;margin-bottom:12px}
+#anniversary-root .letter-sign{font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:var(--gold)}
+#anniversary-root .nav-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(94vw,608px);display:flex;gap:10px;padding:8px;border-radius:999px;background:rgba(49,12,35,.88);border:1px solid rgba(246,201,166,.5);backdrop-filter:blur(16px);z-index:30;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+#anniversary-root .btn-ghost{flex:1;padding:13px 16px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.08);color:var(--cream);font-weight:600;cursor:pointer}
+#anniversary-root .btn-ghost:disabled{opacity:.35;cursor:not-allowed}
+#anniversary-root .btn-next{flex:1.35;padding:13px 18px;border:1.5px solid rgba(255,232,214,.7);border-radius:999px;background:linear-gradient(135deg,#b85676,#8f3554 50%,#c97f73);color:#fff8fa;font-weight:600;font-size:1rem;cursor:pointer;box-shadow:0 10px 30px rgba(184,86,118,.45)}
+
+/* CHRISTMAS DESIGN */
+#christmas-root{
+  --bg-top:#cfe4f5;--bg-mid:#b6d6ee;--bg-bot:#8cb8dc;--ink:#0f2438;--muted:#31526e;
+  --accent:#1d5b8c;--crimson:#a8203c;--glass:rgba(235,246,255,.78);--border:rgba(255,255,255,.85);
+  --shadow:0 20px 46px rgba(24,62,96,.22);
+  color:var(--ink);
+  background:radial-gradient(circle at 22% 14%,rgba(255,255,255,.7),transparent 45%),
+  radial-gradient(circle at 82% 20%,rgba(196,228,252,.65),transparent 48%),
+  linear-gradient(180deg,var(--bg-top) 0%,var(--bg-mid) 56%,var(--bg-bot) 100%);
+  padding-bottom:104px;
+}
+#christmas-root .mountains{position:fixed;left:0;right:0;bottom:0;height:36vh;min-height:210px;pointer-events:none;z-index:1}
+#christmas-root .mountains svg{width:100%;height:100%;display:block}
+#christmas-root #snowLayer{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+#christmas-root .wind-streak{position:absolute;height:2px;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:xmasWindBlow linear infinite;will-change:transform}
+@keyframes xmasWindBlow{0%{transform:translate3d(18vw,0,0);opacity:0}20%{opacity:.75}100%{transform:translate3d(-115vw,18vh,0);opacity:0}}
+#christmas-root .snow-dot{position:absolute;top:-20px;background:#fff;border-radius:50%;box-shadow:0 0 8px rgba(255,255,255,.9);animation:xmasStormFall linear infinite;will-change:transform}
+#christmas-root .snow-flake{position:absolute;top:-38px;color:#fff;text-shadow:0 0 10px rgba(255,255,255,.95);animation:xmasStormFall linear infinite;will-change:transform;line-height:1}
+@keyframes xmasStormFall{0%{transform:translate3d(12vw,-10vh,0) rotate(0deg);opacity:0}12%{opacity:.96}88%{opacity:.92}100%{transform:translate3d(-28vw,114vh,0) rotate(320deg);opacity:.15}}
+#christmas-root .xmas-shell{position:relative;z-index:10;max-width:640px;margin:0 auto;padding:28px 16px 24px}
+#christmas-root .hero{text-align:center;margin-bottom:14px}
+#christmas-root .script-title{font-family:"Great Vibes",cursive;font-size:clamp(2.9rem,9vw,4.1rem);font-weight:400;line-height:1.06;color:var(--crimson);text-shadow:0 3px 16px rgba(255,255,255,.85)}
+#christmas-root .subtitle{margin-top:4px;font-size:.94rem;color:var(--muted);font-weight:600}
+#christmas-root .progress-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:.86rem;color:var(--muted);font-weight:600}
+#christmas-root .dots{display:flex;gap:6px}
+#christmas-root .dot{width:8px;height:8px;border-radius:999px;background:rgba(15,36,56,.22)}
+#christmas-root .dot.active{width:24px;background:linear-gradient(90deg,#2b74ad,#6fb6e8)}
+#christmas-root .page{display:none;animation:xmasFadeIn .35s ease}
+#christmas-root .page.active{display:block}
+@keyframes xmasFadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+#christmas-root .card{background:var(--glass);border:1.5px solid var(--border);border-radius:26px;padding:24px 18px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow)}
+#christmas-root .pill{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(29,91,140,.14);border:1px solid rgba(29,91,140,.28);color:var(--accent);font-size:.78rem;font-weight:700;margin-bottom:10px}
+#christmas-root .card h2{font-family:"Cormorant Garamond",serif;font-size:2.05rem;line-height:1.15;color:#091928;margin-bottom:12px}
+#christmas-root .card p{line-height:1.85;color:var(--ink);font-size:.98rem;margin-bottom:12px}
+#christmas-root .sign{font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:700;color:var(--crimson)}
+#christmas-root .xmas-banner{text-align:center;padding:24px 14px;border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(173,214,244,.55));border:1.5px solid rgba(255,255,255,.9);margin-bottom:14px}
+#christmas-root .xmas-big{font-family:"Great Vibes",cursive;font-size:clamp(3rem,9.5vw,4.4rem);line-height:1.06;color:var(--crimson)}
+#christmas-root .wish-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+#christmas-root .wish-tile{padding:14px;border-radius:16px;background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 20px rgba(24,62,96,.1)}
+#christmas-root .wish-tile strong{color:#091928}
+#christmas-root .wish-tile p{margin-bottom:0;font-size:.88rem;color:var(--muted)}
+#christmas-root .nav-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(94vw,608px);display:flex;gap:10px;padding:8px;border-radius:999px;background:rgba(210,234,252,.84);border:1.5px solid rgba(255,255,255,.95);backdrop-filter:blur(16px);z-index:30;box-shadow:0 12px 32px rgba(17,49,78,.25)}
+#christmas-root .btn-back{flex:1;padding:13px 16px;border-radius:999px;border:1px solid rgba(29,91,140,.35);background:linear-gradient(180deg,#eef7ff,#cbe4f8);color:#0e2c47;font-weight:700;cursor:pointer}
+#christmas-root .btn-back:disabled{opacity:.4;cursor:not-allowed}
+#christmas-root .btn-next{flex:1.4;padding:13px 18px;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:linear-gradient(135deg,#4da2db,#23689c 60%,#7ec2ee);color:#f7fcff;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 8px 22px rgba(35,104,156,.32)}
+
+/* LOCK SCREEN — shown before the anniversary pages */
+#lock-screen{
+  position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;
+  padding:18px;overflow:hidden;color:#fff5f8;font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  background:radial-gradient(circle at 50% 18%,rgba(242,139,168,.25),transparent 48%),
+  linear-gradient(180deg,#160611 0%,#310c23 55%,#11040c 100%);
+}
+#lock-screen .lock-garland{position:fixed;left:0;right:0;z-index:2;display:flex;justify-content:space-between;pointer-events:none}
+#lock-screen .lock-garland.top{top:-6px}
+#lock-screen .lock-garland.bottom{bottom:-6px;transform:scaleY(-1)}
+#lock-screen .lock-garland svg{width:min(46vw,310px);height:auto;filter:drop-shadow(0 12px 24px rgba(0,0,0,.55))}
+#lock-screen .lock-hang-photo{position:fixed;top:52px;z-index:4;width:clamp(74px,16vw,108px);transform-origin:top center;animation:lockPhotoSwing 4s ease-in-out infinite;pointer-events:none}
+#lock-screen .lock-hang-photo.left{left:clamp(14px,4vw,36px)}
+#lock-screen .lock-hang-photo.right{right:clamp(14px,4vw,36px);animation-delay:-1.8s}
+#lock-screen .lock-hang-string{width:2px;height:36px;margin:0 auto;background:linear-gradient(180deg,#ffe2c4,rgba(246,201,166,.45))}
+#lock-screen .lock-hang-frame{padding:5px 5px 10px;border-radius:14px;background:rgba(39,10,28,.92);border:1.5px solid rgba(246,201,166,.72);box-shadow:0 14px 28px rgba(0,0,0,.55);text-align:center}
+#lock-screen .lock-hang-frame img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}
+#lock-screen .lock-hang-tag{margin-top:5px;font-size:.66rem;color:#f6c9a6}
+@keyframes lockPhotoSwing{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+#lock-screen #lockHearts{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none}
+#lock-screen .lock-fall-heart{position:fixed;top:-48px;opacity:.92;text-shadow:0 0 14px rgba(255,130,180,.75);animation:lockHeartFall linear infinite;will-change:transform}
+@keyframes lockHeartFall{0%{transform:translate3d(0,-10vh,0) rotate(-8deg)}50%{transform:translate3d(18px,52vh,0) rotate(10deg)}100%{transform:translate3d(-14px,112vh,0) rotate(-8deg)}}
+#lock-screen .lock-card{position:relative;z-index:10;width:100%;max-width:400px;padding:24px 20px;border-radius:26px;text-align:center;background:rgba(29,7,21,.92);border:1px solid rgba(246,201,166,.44);box-shadow:0 24px 60px rgba(0,0,0,.65);backdrop-filter:blur(16px)}
+#lock-screen .lock-badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.78rem;color:#f6c9a6;background:rgba(242,139,168,.16);border:1px solid rgba(246,201,166,.32);margin-bottom:10px}
+#lock-screen .lock-title{font-family:"Great Vibes",cursive;font-size:2.6rem;font-weight:400;line-height:1.05;color:#f6c9a6}
+#lock-screen .lock-sub{margin-top:6px;font-size:.86rem;color:#f2cad8}
+#lock-screen .timer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 18px}
+#lock-screen .time-box{padding:10px 6px;border-radius:14px;background:rgba(12,3,9,.68);border:1px solid rgba(246,201,166,.32)}
+#lock-screen .time-box span{display:block;font-size:1.35rem;font-weight:700;color:#f6c9a6;font-variant-numeric:tabular-nums}
+#lock-screen .time-box small{font-size:.72rem;color:#f2cad8}
+#lock-screen .pin-section.locked{opacity:.55;pointer-events:none;user-select:none}
+#lock-screen .pin-dots{display:flex;justify-content:center;gap:10px;margin-bottom:14px}
+#lock-screen .pin-dots span{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(246,201,166,.7)}
+#lock-screen .pin-dots span.filled{background:#f28ba8;border-color:#fff5f8;transform:scale(1.12)}
+#lock-screen .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#lock-screen .key-btn{height:50px;border-radius:16px;border:1px solid rgba(246,201,166,.35);background:rgba(255,255,255,.08);color:#fff5f8;font-size:1.05rem;font-weight:600;cursor:pointer}
+#lock-screen .key-btn:disabled{cursor:not-allowed}
+#lock-screen .key-util{font-size:.85rem;color:#f6c9a6}
+#lock-screen .lock-msg{margin-top:12px;min-height:20px;font-size:.84rem;color:#f6c9a6}
+#lock-screen .lock-msg.error{color:#ff8fa8}
+#lock-screen .shake{animation:lockPinShake .32s ease}
+@keyframes lockPinShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media(max-height:700px){#lock-screen{align-items:flex-start;overflow-y:auto}#lock-screen .lock-card{margin:110px auto 24px}}
+
+</style>
+</head>
+<body>
+
+<!-- COUNTDOWN LOCK SCREEN — opens before Anniversary Page 1 -->
+<section id="lock-screen" aria-label="Countdown lock screen">
+  <div id="lockHearts"></div>
+  <div class="lock-garland top">
+    <svg viewBox="0 0 300 185" fill="none"><path d="M-12 8 Q90 35 220 148" stroke="#789974" stroke-width="5" stroke-linecap="round"/><circle cx="26" cy="18" r="24" fill="#d97b93"/><circle cx="82" cy="38" r="20" fill="#f6c9a6"/><circle cx="136" cy="72" r="18" fill="#b85675"/></svg>
+    <svg viewBox="0 0 300 185" fill="none" style="transform:scaleX(-1);"><path d="M-12 8 Q90 35 220 148" stroke="#789974" stroke-width="5" stroke-linecap="round"/><circle cx="26" cy="18" r="24" fill="#d97b93"/><circle cx="82" cy="38" r="20" fill="#f6c9a6"/><circle cx="136" cy="72" r="18" fill="#b85675"/></svg>
+  </div>
+  <div class="lock-hang-photo left" aria-hidden="true"><div class="lock-hang-string"></div><div class="lock-hang-frame"><img src="https://i.ibb.co/5WWGFG2c/Snapchat-1706118424.jpg" alt="Hanging memory"/><div class="lock-hang-tag">💗🏵️</div></div></div>
+  <div class="lock-hang-photo right" aria-hidden="true"><div class="lock-hang-string"></div><div class="lock-hang-frame"><img src="https://i.ibb.co/C5ynGssm/Snapchat-1947875554.jpg" alt="Hanging memory"/><div class="lock-hang-tag">💗🪷</div></div></div>
+  <div class="lock-garland bottom">
+    <svg viewBox="0 0 300 155" fill="none"><path d="M-12 8 Q90 35 205 128" stroke="#789974" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="22" r="23" fill="#c96584"/><circle cx="88" cy="44" r="19" fill="#f6c9a6"/></svg>
+    <svg viewBox="0 0 300 155" fill="none" style="transform:scaleX(-1);"><path d="M-12 8 Q90 35 205 128" stroke="#789974" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="22" r="23" fill="#c96584"/><circle cx="88" cy="44" r="19" fill="#f6c9a6"/></svg>
+  </div>
+  <div class="lock-card">
+    <div class="lock-badge">Locked until • 25 Dec</div>
+    <h1 class="lock-title">A Little Surprise Awaits You 💗</h1>
+    <p class="lock-sub" id="lockStatusText">Jab tak timer 0 nahi hota, 6-digit passcode section locked rahega.</p>
+    <div class="timer-grid">
+      <div class="time-box"><span id="lockDays">00</span><small>Days</small></div>
+      <div class="time-box"><span id="lockHours">00</span><small>Hours</small></div>
+      <div class="time-box"><span id="lockMins">00</span><small>Mins</small></div>
+      <div class="time-box"><span id="lockSecs">00</span><small>Secs</small></div>
+    </div>
+    <div class="pin-section locked" id="lockPinSection">
+      <div class="pin-dots" id="lockPinDots"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="keypad">
+        <button type="button" class="key-btn" data-lock-key="1" disabled>1</button><button type="button" class="key-btn" data-lock-key="2" disabled>2</button><button type="button" class="key-btn" data-lock-key="3" disabled>3</button>
+        <button type="button" class="key-btn" data-lock-key="4" disabled>4</button><button type="button" class="key-btn" data-lock-key="5" disabled>5</button><button type="button" class="key-btn" data-lock-key="6" disabled>6</button>
+        <button type="button" class="key-btn" data-lock-key="7" disabled>7</button><button type="button" class="key-btn" data-lock-key="8" disabled>8</button><button type="button" class="key-btn" data-lock-key="9" disabled>9</button>
+        <button type="button" class="key-btn key-util" data-lock-key="clear" disabled>Clear</button><button type="button" class="key-btn" data-lock-key="0" disabled>0</button><button type="button" class="key-btn key-util" data-lock-key="back" disabled>⌫</button>
+      </div>
+      <div class="lock-msg" id="lockMsg">Passcode locked until countdown ends.</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ANNIVERSARY: PAGES 1–5 -->
+<section id="anniversary-root" class="story-section">
+  <div class="ambient" id="annAmbient"></div>
+  <div id="annHeartsLayer"></div>
+
+  <div class="garland top">
+    <svg viewBox="0 0 300 185" fill="none">
+      <path d="M-12 8 Q90 35 220 148" stroke="#789974" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="52" cy="28" rx="22" ry="10" transform="rotate(18 52 28)" fill="#49684a"/>
+      <ellipse cx="110" cy="56" rx="24" ry="11" transform="rotate(28 110 56)" fill="#5f815d"/>
+      <circle cx="26" cy="18" r="24" fill="#d97b93"/><circle cx="26" cy="18" r="12" fill="#f7c8d6"/>
+      <circle cx="82" cy="38" r="20" fill="#f6c9a6"/><circle cx="136" cy="72" r="18" fill="#b85675"/>
+    </svg>
+    <svg viewBox="0 0 300 185" fill="none" style="transform:scaleX(-1);">
+      <path d="M-12 8 Q90 35 220 148" stroke="#789974" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="52" cy="28" rx="22" ry="10" transform="rotate(18 52 28)" fill="#49684a"/>
+      <ellipse cx="110" cy="56" rx="24" ry="11" transform="rotate(28 110 56)" fill="#5f815d"/>
+      <circle cx="26" cy="18" r="24" fill="#d97b93"/><circle cx="26" cy="18" r="12" fill="#f7c8d6"/>
+      <circle cx="82" cy="38" r="20" fill="#f6c9a6"/><circle cx="136" cy="72" r="18" fill="#b85675"/>
+    </svg>
+  </div>
+  <div class="garland bottom">
+    <svg viewBox="0 0 300 155" fill="none">
+      <path d="M-12 8 Q90 35 205 128" stroke="#789974" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="30" cy="22" r="23" fill="#c96584"/><circle cx="88" cy="44" r="19" fill="#f6c9a6"/>
+    </svg>
+    <svg viewBox="0 0 300 155" fill="none" style="transform:scaleX(-1);">
+      <path d="M-12 8 Q90 35 205 128" stroke="#789974" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="30" cy="22" r="23" fill="#c96584"/><circle cx="88" cy="44" r="19" fill="#f6c9a6"/>
+    </svg>
+  </div>
+
+  <main class="ann-shell">
+    <div class="hero">
+      <h1 class="script-title">1 Year With You • Amrita 💗</h1>
+      <p class="subtitle">25 December • 365 Days</p>
+    </div>
+    <div class="progress-row">
+      <span id="annPageLabel">Page 1 of 5</span>
+      <div class="steps" id="annSteps"></div>
+    </div>
+
+    <section class="page active">
+      <div class="card">
+        <span class="pill">Page 1 • Memories (8 Photos)</span>
+        <h2>Frame of a pretty gurll❤️</h2>
+        <div class="photo-grid-8">
+          <div class="photo-item"><div class="photo-box"><img src="https://i.ibb.co/zTrc3S2x/IMG-20261222-214511.jpg" alt="Pic 1" /></div><div class="hang-card">01. Ymmm Ymmm</div></div>
+          <div class="photo-item"><div class="photo-box"><img src="https://i.ibb.co/gb4ScpYs/Snapchat-1182020856.jpg" alt="Pic 2" /></div><div class="hang-card">02. Beautiful Smile</div></div>
+          <div class="photo-item"><div class="photo-box"><img src="https://i.ibb.co/PGr8fwXm/Snapchat-101989898.jpg" alt="Pic 3" /></div><div class="hang-card">03. Fav Gurll</div></div>
+          <div class="photo-item"><div class="photo-box"><img src="https://i.ibb.co/rR7yHJg4/Snapchat-1896580068.jpg" alt="Pic 4" /></div><div class="hang-card">04. Princess</div></div>
+          <div class="photo-item"><div class="photo-box"><img src="https://i.ibb.co/fGPZBM9p/Snapchat-2001731368.jpg" alt="Pic 5" /></div><div class="hang-card">05. Angel</div></div>
+          <div class="photo-item"><div class="photo-box"><img src="https://i.ibb.co/m5MDdrDj/Snapchat-120224913.jpg" alt="Pic 6" /></div><div class="hang-card">06. Januuuuu</div></div>
+          <div class="photo-item"><div class="photo-box"><img src="https://i.ibb.co/4BMrb5q/Snapchat-802686880.jpg" alt="Pic 7" /></div><div class="hang-card">07. Mooniee</div></div>
+          <div class="photo-item"><div class="photo-box"><img src="https://i.ibb.co/Kj8SC5dR/Snapchat-1370816959.jpg" alt="Pic 8" /></div><div class="hang-card">08. Cutuuu</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="card">
+        <span class="pill">Page 2 • Audio Playlist</span>
+        <h2>Songs That Remind Me of You</h2>
+        <div class="song-list">
+          <div class="song-card"><img class="song-thumb" src="https://i.ibb.co/FLhQdKwv/a31dcb0dcbea8be2ded9e467b806cb1b.jpg" alt="Song 1" /><div class="song-meta"><div class="song-name">Bass 4 kadam</div><div class="song-artist">"🎀💗"</div><audio controls preload="none"><source src="https://www.image2url.com/r2/default/audio/1797959622317-018756cf-4b98-4eee-9997-8a0a091d7ba6.mp3" type="audio/mpeg" /></audio></div></div>
+          <div class="song-card"><img class="song-thumb" src="https://i.ibb.co/JRpGWxxL/498f22f76a121fe92f6fe9ad88d0b774.jpg" alt="Song 2" /><div class="song-meta"><div class="song-name">Ranjhana hua mai tera</div><div class="✨❣️">Artist / Note</div><audio controls preload="none"><source src="https://www.image2url.com/r2/default/audio/1797958986414-44d8e049-0c1f-4b00-a4d8-3561d061807b.mp3" type="audio/mpeg" /></audio></div></div>
+          <div class="song-card"><img class="song-thumb" src="https://i.ibb.co/27FYvfRX/7d5ff0634201f7b2420a859f5eba34c8.jpg" alt="Song 3" /><div class="song-meta"><div class="song-name">Tum ho toh..</div><div class="💫🌟">Artist / Note</div><audio controls preload="none"><source src="https://www.image2url.com/r2/default/audio/1797959146077-499a6c15-d976-4761-a501-a9be99a2a143.mp3" type="audio/mpeg" /></audio></div></div>
+          <div class="song-card"><img class="song-thumb" src="https://i.ibb.co/LD3XDBwk/5e8cc95be8283495b2234e8f42c1889e.jpg" alt="Song 4" /><div class="song-meta"><div class="song-name">Haar Janmmm</div><div class="💞🏵️">Artist / Note</div><audio controls preload="none"><source src="https://www.image2url.com/r2/default/audio/1797959211202-658bba15-874a-4e6e-b4fe-949f3814ed55.mp3" type="audio/mpeg" /></audio></div></div>
+          <div class="song-card"><img class="song-thumb" src="https://i.ibb.co/WN3bfRyG/3e5b4a88439cf774dd6f7717e64c20b1.jpg" alt="Song 5" /><div class="song-meta"><div class="song-name">Nahi Jeenaaa</div><div class="💞🪷">Artist / Note</div><audio controls preload="none"><source src="https://www.image2url.com/r2/default/audio/1797959268424-b40ec8ee-3e33-4f7d-9102-5d41ab570207.mp3" type="audio/mpeg" /></audio></div></div>
+          <div class="song-card"><img class="song-thumb" src="https://i.ibb.co/jP4zZCmy/a16bdecb1e09d798266bf0cc4cbabfc5.jpg" alt="Song 6" /><div class="song-meta"><div class="song-name">Ankhon se Btanaa</div><div class="🫀🫂">Artist / Note</div><audio controls preload="none"><source src="https://www.image2url.com/r2/default/audio/1797959343328-19afcfc2-4bff-40a2-aae2-bc86b09ffaba.mp3" type="audio/mpeg" /></audio></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="card letter-text">
+        <span class="pill">Page 3 • Letter 1 of 3</span><h2>One Full Year</h2>
+        <p>My Dearest Januuuuu.🎀</p>
+        <p>Aaj 25 December hai... aur pata hi nahi chala kab tumse judi ye journey ek saal ki ho gayi..</p>
+        <p>Ek saal mein na jaane kitni chhoti-chhoti baatein hui, kitni smiles, kitni cute si nok-jhok aur kitni aisi memories bani jo shayad words mein kabhi explain nahi kar sakta.</p>
+        <p>Pichhle kuch dino se hamari baat nahi hui. Pata nahi aage kya hoga aur destiny humein kis direction le jayega, lekin main nahi chahta ki is khamoshi ki wajah se hamare achhe palon ki khoobsurati kam ho jaye.</p>
+        <p>I dont know how you will feel after seeing this, but I just want you to know one thing ..</p>
+        <p>You were, you are, and you will always be a beautiful part of my memories.✨💫</p>
+        <p>Thanku for being my fav gurll and for giving me memories that I will always smile about.</p>
+        <p>Always be happy🙂</p>
+        <p>With lots of love,❤️💗</p>
+        <p class="letter-sign">— Your Babygurll</p>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="card letter-text">
+        <span class="pill">Page 4 • Letter 2 of 3</span><h2>Thing I Never Told You..❣️</h2>
+        <p>There are so many little things I never got to tell you.</p>
+        <p>Maybe I dont always know how to express my feelings, but you have always been someone special to me.</p>
+        <p>I love the little things about you....your smiles, your way of talking and all those little moments that made me happy.</p>
+        <p>Sometimes, even the smallest memory can bring the biggest smile.</p>
+        <p>I dont know if you realise it or not, but you have been a beautiful chapter of my life.</p>
+        <p>And if I could say one thing today, it would simply be...</p>
+        <p>I am really glad that our paths crossed.❤️</p>
+        <p class="letter-sign">— Thanku For Everything...Haahh</p>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="card letter-text">
+        <span class="pill">Page 5 • Letter 3 of 3</span><h2>A Little Wish For You... 🌙</h2>
+        <p>I hope you always find reasons to smile, achieve everything you have dreamed of and never lose that beautiful little spark inside you....</p>
+        <p>May your days be filled with happiness, your heart with peace and your life with countless beautiful moments.✨💞💗</p>
+        <p>And if someday you look back at this little surprise, I hope it brings a soft smile to your face...😊</p>
+        <p>Stay happy, stay blessed and keep shining,Moonie.....🌙</p>
+        <p class="letter-sign">— I hope ye tumhe psnd aayi ho...</p>
+      </div>
+    </section>
+
+    <div class="nav-bar">
+      <button type="button" class="btn-ghost" id="annBackBtn">← Back</button>
+      <button type="button" class="btn-next" id="annNextBtn">Next Page →</button>
+    </div>
+  </main>
+</section>
+
+<!-- CHRISTMAS: PAGES 6–10 -->
+<section id="christmas-root" class="story-section">
+  <div id="snowLayer"></div>
+  <div class="mountains" aria-hidden="true">
+    <svg viewBox="0 0 1440 360" preserveAspectRatio="none">
+      <path d="M0 360 L0 230 L170 110 L310 195 L490 65 L680 205 L860 82 L1065 215 L1265 98 L1440 210 L1440 360 Z" fill="#8cb6d6" opacity="0.72"/>
+      <path d="M170 110 L218 140 L185 148 L168 134 L148 149 L126 140 Z" fill="#eef7ff" opacity="0.82"/>
+      <path d="M490 65 L555 112 L512 120 L488 102 L458 122 L430 109 Z" fill="#eef7ff" opacity="0.88"/>
+      <path d="M860 82 L925 128 L882 135 L858 117 L828 136 L802 123 Z" fill="#eef7ff" opacity="0.88"/>
+      <path d="M1265 98 L1328 138 L1286 146 L1263 130 L1234 147 L1208 134 Z" fill="#eef7ff" opacity="0.85"/>
+      <path d="M0 360 L0 265 L235 155 L420 245 L635 130 L835 255 L1090 142 L1315 235 L1440 185 L1440 360 Z" fill="#6d9ec4" opacity="0.9"/>
+      <path d="M235 155 L292 192 L252 200 L232 184 L202 202 L175 186 Z" fill="#f7fcff"/>
+      <path d="M635 130 L708 178 L660 186 L632 166 L598 189 L568 172 Z" fill="#f7fcff"/>
+      <path d="M1090 142 L1162 188 L1116 196 L1088 176 L1054 198 L1026 182 Z" fill="#f7fcff"/>
+    </svg>
+  </div>
+
+  <main class="xmas-shell">
+    <div class="hero">
+      <div class="script-title">Merry Christmas Babee🎄</div>
+      <div class="subtitle">25 December 2026 ❄️</div>
+    </div>
+    <div class="progress-row">
+      <span id="xmasPageCounter">Page 6 of 10</span>
+      <div class="dots" id="xmasDots"></div>
+    </div>
+
+    <section class="page active">
+      <div class="card">
+        <span class="pill">Page 6 • Christmas 1 of 5</span>
+        <div class="xmas-banner">
+          <div class="xmas-big">Happy Christmas Day 🎅</div>
+          <p class="subtitle" style="margin-top:8px;">Himalayan peaks, icy wind, and peaceful wishes for You</p>
+        </div>
+        <p style="text-align:center;">May your smile never fade, may your dreams come true, and may happiness always find its way to you.❄️</p>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="card">
+        <span class="pill">Page 7 • Christmas 2 of 5</span><h2>Wishes For You ✨</h2>
+        <div class="wish-grid">
+          <div class="wish-tile"><strong>❤️ Happiness</strong><p>May your smile never fade and your days always be beautiful.😊</p></div>
+          <div class="wish-tile"><strong>🌹 Love</strong><p>May our bond grow stronger with every passing day.🫂</p></div>
+          <div class="wish-tile"><strong>🎁 Wishes</strong><p>My favourite Christmas gift is having you in my life. You make my ordinary days special. ❤️🎀</p></div>
+          <div class="wish-tile"><strong>🧿 Protection</strong><p>May you always stay safe from evil eyes, happy and blessed.✨🧿</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="card">
+        <span class="pill">Page 8 • Christmas 3 of 5</span><h2>Some Feelings Never Fade ❤️</h2>
+        <p>December ki ye Christmas lights mujhe kuch special yaadein yaad dilati hain....Shayad ab pehle jaisi baatein nahi hoti, lekin tumhare liye meri wishes aaj bhi wahi hain....I hope tum hamesha khush raho....muskurati raho aur tumhare saare dreams poore hon....Main bas itna kehna chahta hoon ki...tum meri life ka ek beautiful part rahi ho...No complaints...no pressure....just good wishes for you...❤️🎄</p>
+        <p class="sign">❄️ No Expectations, Just Best Wishes ❤️</p>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="card">
+        <span class="pill">Page 9 • Christmas 4 of 5</span><h2>Thank Youhhh For Everything..💗</h2>
+        <p>Thank you for being a beautiful part of my life. Thank you for the smiles, the memories and all those little moments that once made me happy. Maybe things are not the same as before, and maybe we don't talk like we used to. But I still respect the memories we shared. I don't know what tomorrow holds, but I genuinely wish you happiness, peace and success in everything you do. ❤️</p>
+        <p class="sign">❤️ Always Wishing You Happiness</p>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="card" style="text-align:center;">
+        <span class="pill">Page 10 • Christmas 5 of 5</span><h2>Merry Christmas, Amrita ❄️</h2>
+        <p>May the new year bring you everything you secretly hope for. Take care of yourself okiee....💗💞💕</p>
+        <p class="sign">Bass itna hi tha....I hope ye dekh kar tumhare face per thodi smile aayi ho... Bieehhh👋🏻</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav-bar">
+    <button type="button" class="btn-back" id="xmasBackBtn">← Back</button>
+    <button type="button" class="btn-next" id="xmasNextBtn">Next Page →</button>
+  </div>
+</section>
+
+<script>
+
+  // Lock screen: after countdown, enter PIN 251225 to reveal the Anniversary pages.
+  (function(){
+    const CORRECT_PIN="251225";
+    const TARGET_DATE=new Date("2020-12-25T00:00:00").getTime();
+    const lock=document.getElementById("lock-screen");
+    const pinSection=document.getElementById("lockPinSection");
+    const statusText=document.getElementById("lockStatusText");
+    const msg=document.getElementById("lockMsg");
+    const dots=Array.from(document.querySelectorAll("#lockPinDots span"));
+    const keys=Array.from(document.querySelectorAll("#lock-screen [data-lock-key]"));
+    const d=document.getElementById("lockDays"),h=document.getElementById("lockHours");
+    const m=document.getElementById("lockMins"),s=document.getElementById("lockSecs");
+    let entered="",enabled=false,opened=false;
+    const pad=n=>String(Math.max(0,n)).padStart(2,"0");
+    function updateDots(){dots.forEach((dot,i)=>dot.classList.toggle("filled",i<entered.length));}
+    function enablePin(on){
+      enabled=on;pinSection.classList.toggle("locked",!on);
+      keys.forEach(btn=>btn.disabled=!on);
+      if(on){statusText.textContent="Some memories deserve a special moment.💗";if(!entered){msg.textContent="Ummm.. Pass guess kro hehehe😁";msg.classList.remove("error");}}
+      else{entered="";updateDots();statusText.textContent="Jab tak timer 0 nahi hota, 6-digit passcode section locked rahega.";msg.textContent="Passcode locked until countdown ends.";}
+    }
+    function updateTimer(){
+      const diff=TARGET_DATE-Date.now();
+      if(diff<=0){d.textContent=h.textContent=m.textContent=s.textContent="00";if(!enabled)enablePin(true);return;}
+      const total=Math.floor(diff/1000);
+      d.textContent=pad(Math.floor(total/86400));h.textContent=pad(Math.floor(total%86400/3600));
+      m.textContent=pad(Math.floor(total%3600/60));s.textContent=pad(total%60);
+    }
+    function verify(){
+      if(entered===CORRECT_PIN){
+        msg.textContent="Unlocked! 💗";msg.classList.remove("error");opened=true;
+        lock.style.display="none";
+        document.getElementById("anniversary-root").classList.add("active");
+        window.dispatchEvent(new CustomEvent("lockScreenUnlocked"));
+        window.scrollTo({top:0,behavior:"instant"});
+      }else{
+        msg.textContent="Wrong 6-digit passcode. Try again.";msg.classList.add("error");
+        pinSection.classList.remove("shake");void pinSection.offsetWidth;pinSection.classList.add("shake");
+        entered="";updateDots();
+      }
+    }
+    keys.forEach(btn=>btn.addEventListener("click",()=>{
+      if(!enabled||opened)return;
+      const k=btn.getAttribute("data-lock-key");msg.classList.remove("error");
+      if(k==="clear"){entered="";updateDots();msg.textContent="Cleared.";return;}
+      if(k==="back"){entered=entered.slice(0,-1);updateDots();return;}
+      if(entered.length<6){entered+=k;updateDots();if(entered.length===6)verify();}
+    }));
+    const hearts=document.getElementById("lockHearts");
+    for(let i=0;i<22;i++){
+      const heart=document.createElement("div");heart.className="lock-fall-heart";heart.textContent="💗";
+      heart.style.left=(Math.random()*96)+"%";heart.style.fontSize=(16+Math.random()*16)+"px";
+      heart.style.animationDuration=(6+Math.random()*7)+"s";heart.style.animationDelay=(-Math.random()*10)+"s";
+      hearts.appendChild(heart);
+    }
+    updateTimer();setInterval(updateTimer,1000);
+  })();
+
+(function(){
+  const annRoot=document.getElementById("anniversary-root");
+  const xmasRoot=document.getElementById("christmas-root");
+  const annPages=Array.from(annRoot.querySelectorAll(".page"));
+  const annSteps=document.getElementById("annSteps");
+  const annBack=document.getElementById("annBackBtn");
+  const annNext=document.getElementById("annNextBtn");
+  const annLabel=document.getElementById("annPageLabel");
+  let annStep=0;
+
+  annPages.forEach((_,i)=>{
+    const dot=document.createElement("span");
+    dot.className="step-dot"+(i===0?" active":"");
+    annSteps.appendChild(dot);
+  });
+
+  function renderAnn(){
+    annPages.forEach((p,i)=>p.classList.toggle("active",i===annStep));
+    Array.from(annSteps.children).forEach((d,i)=>d.classList.toggle("active",i===annStep));
+    annLabel.textContent="Page "+(annStep+1)+" of 5";
+    annBack.disabled=annStep===0;
+    annNext.textContent=annStep===annPages.length-1?"Christmas →":"Next Page →";
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  const xmasPages=Array.from(xmasRoot.querySelectorAll(".page"));
+  const xmasDots=document.getElementById("xmasDots");
+  const xmasBack=document.getElementById("xmasBackBtn");
+  const xmasNext=document.getElementById("xmasNextBtn");
+  const xmasCounter=document.getElementById("xmasPageCounter");
+  let xmasIdx=0;
+
+  xmasPages.forEach((_,i)=>{
+    const dot=document.createElement("span");
+    dot.className="dot"+(i===0?" active":"");
+    xmasDots.appendChild(dot);
+  });
+
+  function renderXmas(){
+    xmasPages.forEach((p,i)=>p.classList.toggle("active",i===xmasIdx));
+    Array.from(xmasDots.children).forEach((d,i)=>d.classList.toggle("active",i===xmasIdx));
+    xmasCounter.textContent="Page "+(6+xmasIdx)+" of 10";
+    xmasBack.disabled=false;
+    xmasNext.textContent=xmasIdx===xmasPages.length-1?"First Page ↻":"Next Page →";
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  function showAnniversary(){
+    xmasRoot.classList.remove("active");
+    annRoot.classList.add("active");
+    renderAnn();
+  }
+  function showChristmas(){
+    annRoot.classList.remove("active");
+    xmasRoot.classList.add("active");
+    renderXmas();
+  }
+
+  annBack.addEventListener("click",()=>{
+    if(annStep>0){annStep--;renderAnn();}
+  });
+  annNext.addEventListener("click",()=>{
+    if(annStep<annPages.length-1){annStep++;renderAnn();}
+    else{xmasIdx=0;showChristmas();}
+  });
+  xmasBack.addEventListener("click",()=>{
+    if(xmasIdx>0){xmasIdx--;renderXmas();}
+    else{annStep=annPages.length-1;showAnniversary();}
+  });
+  xmasNext.addEventListener("click",()=>{
+    if(xmasIdx<xmasPages.length-1){xmasIdx++;renderXmas();}
+    else{xmasIdx=0;renderXmas();}
+  });
+
+  const ambient=document.getElementById("annAmbient");
+  for(let i=0;i<24;i++){
+    const s=document.createElement("div");s.className="spark";
+    const sz=2+Math.random()*3.5;
+    s.style.width=sz+"px";s.style.height=sz+"px";
+    s.style.left=(Math.random()*100)+"%";s.style.top=(Math.random()*100)+"%";
+    s.style.animationDuration=(2+Math.random()*3.5)+"s";
+    s.style.animationDelay=(Math.random()*3)+"s";
+    ambient.appendChild(s);
+  }
+
+  const heartsLayer=document.getElementById("annHeartsLayer");
+  for(let i=0;i<22;i++){
+    const h=document.createElement("div");h.className="fall-heart";h.textContent="💗";
+    h.style.left=(Math.random()*96)+"%";h.style.fontSize=(16+Math.random()*16)+"px";
+    h.style.animationDuration=(6+Math.random()*7)+"s";
+    h.style.animationDelay=(-Math.random()*10)+"s";
+    heartsLayer.appendChild(h);
+  }
+
+  const snowLayer=document.getElementById("snowLayer");
+  for(let i=0;i<16;i++){
+    const w=document.createElement("div");w.className="wind-streak";
+    w.style.width=(70+Math.random()*140)+"px";
+    w.style.left=(20+Math.random()*95)+"%";w.style.top=(Math.random()*88)+"%";
+    w.style.animationDuration=(1.6+Math.random()*2.2)+"s";
+    w.style.animationDelay=(-Math.random()*4)+"s";
+    snowLayer.appendChild(w);
+  }
+  for(let i=0;i<60;i++){
+    const dot=document.createElement("div");dot.className="snow-dot";
+    const size=2.5+Math.random()*5.5;
+    dot.style.width=size+"px";dot.style.height=size+"px";
+    dot.style.left=(Math.random()*118)+"%";
+    dot.style.animationDuration=(2.8+Math.random()*4)+"s";
+    dot.style.animationDelay=(-Math.random()*8)+"s";
+    snowLayer.appendChild(dot);
+  }
+  const glyphs=["❄","❅","❆"];
+  for(let i=0;i<24;i++){
+    const f=document.createElement("div");f.className="snow-flake";
+    f.textContent=glyphs[i%glyphs.length];
+    f.style.left=(Math.random()*118)+"%";f.style.fontSize=(14+Math.random()*18)+"px";
+    f.style.animationDuration=(4+Math.random()*5)+"s";
+    f.style.animationDelay=(-Math.random()*10)+"s";
+    snowLayer.appendChild(f);
+  }
+
+  renderAnn();
+})();
+</script>
+</body>
+</html>
